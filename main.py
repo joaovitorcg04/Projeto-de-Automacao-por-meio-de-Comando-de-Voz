@@ -1,3 +1,6 @@
+# ----- Projeto de Automação por meio de Comando de Voz ------
+
+
 import speech_recognition as sr
 import os
 import webbrowser
@@ -6,7 +9,7 @@ def executar_comando(texto):
     """
     Interpreta o texto e executa um comando no computador.
     """
-    texto = texto.lower() # Converte para minúsculas
+    texto = texto.lower()
 
     # --- Comandos para abrir sites ---
 
@@ -74,8 +77,6 @@ with sr.Microphone() as source:
     try:
         texto_reconhecido = r.recognize_google(audio, language='pt-BR')
         print(f"Você disse: '{texto_reconhecido}'")
-        
-        # Chama a nova função para EXECUTAR o comando no PC
         executar_comando(texto_reconhecido)
         
     except sr.UnknownValueError:
